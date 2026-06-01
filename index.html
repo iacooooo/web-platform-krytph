@@ -1,24 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
-    <title>Home</title>
+    <title>Alertes PEA — Signaux d'achat</title>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
   </head>
   <body>
     <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+      <a href="/" aria-current="page">Alertes PEA</a>
+      <a href="/page2.html">À propos</a>
     </nav>
+
     <main>
-      <h1></h1>
+      <div class="pea-header">
+        <div class="pea-title">
+          <h1>Alertes Boursières PEA</h1>
+          <p class="subtitle">Signaux d'achat sur actions éligibles PEA · CAC 40 &amp; SBF 120</p>
+        </div>
+        <div class="pea-controls">
+          <span id="market-badge" class="market-badge">—</span>
+          <span id="last-update" class="last-update-text">Chargement...</span>
+          <button id="refresh-btn" class="btn-refresh" disabled>↻ Actualiser</button>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        ⚠️ <strong>Avertissement :</strong> Ces signaux sont basés sur des indicateurs techniques
+        (RSI, moyennes mobiles) et ne constituent pas un conseil en investissement. Tout
+        investissement comporte un risque de perte en capital.
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <div class="filter-item">
+            <label for="sector-filter">Secteur</label>
+            <select id="sector-filter"><option value="">Tous</option></select>
+          </div>
+          <div class="filter-item">
+            <label for="signal-filter">Signal</label>
+            <select id="signal-filter">
+              <option value="">Tous</option>
+              <option value="ACHAT FORT">Achat Fort</option>
+              <option value="ACHAT">Achat</option>
+              <option value="NEUTRE">Neutre</option>
+              <option value="PRUDENCE">Prudence</option>
+            </select>
+          </div>
+        </div>
+        <div class="summary-badges">
+          <span id="badge-fort" class="summary-badge badge-fort">0 Achat Fort</span>
+          <span id="badge-achat" class="summary-badge badge-achat">0 Achat</span>
+          <span id="badge-neutre" class="summary-badge badge-neutre">0 Neutre</span>
+          <span id="badge-prudence" class="summary-badge badge-prudence">0 Prudence</span>
+        </div>
+      </div>
+
+      <div id="demo-banner" class="demo-banner hidden">
+        Mode démonstration — données simulées (API boursière inaccessible depuis ce navigateur)
+      </div>
+
+      <div id="stocks-grid" class="stocks-grid"></div>
     </main>
+
+    <script type="module" src="script.js"></script>
   </body>
 </html>
-<img src="" alt="">

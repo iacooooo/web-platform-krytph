@@ -1,19 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
-    <title>Other page</title>
+    <title>À propos — Alertes PEA</title>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
   </head>
   <body>
     <nav>
-      <a href="/">Home</a>
-      <a href="/page2.html" aria-current="page">Other page</a>
+      <a href="/">Alertes PEA</a>
+      <a href="/page2.html" aria-current="page">À propos</a>
     </nav>
+
     <main>
-      <h1>My other page</h1>
+      <div class="about-content">
+        <h1>À propos des alertes PEA</h1>
+        <p>
+          Ce tableau de bord analyse en temps réel les principales actions éligibles au
+          <strong>Plan d'Épargne en Actions (PEA)</strong> français et génère des signaux
+          d'achat basés sur des indicateurs techniques.
+        </p>
+
+        <h2>Qu'est-ce que le PEA ?</h2>
+        <p>
+          Le PEA est une enveloppe fiscale française permettant d'investir dans des actions
+          européennes (UE/EEE) avec une fiscalité avantageuse après 5 ans de détention.
+          Le plafond de versement est de <strong>150 000 €</strong> (ou 225 000 € pour un PEA-PME).
+        </p>
+
+        <h2>Comment fonctionne le système d'alertes ?</h2>
+        <p>
+          Chaque action reçoit un score composite basé sur deux indicateurs :
+        </p>
+        <ul>
+          <li>
+            <strong>RSI 14 jours</strong> — mesure si une action est survendue (RSI &lt; 30)
+            ou surachetée (RSI &gt; 70). Un RSI bas indique un potentiel rebond.
+          </li>
+          <li>
+            <strong>Distance depuis le plus bas 52 semaines</strong> — une action proche de
+            son plancher annuel peut représenter une opportunité de valeur.
+          </li>
+        </ul>
+
+        <h2>Signaux</h2>
+        <p>
+          <span class="tag badge-fort">ACHAT FORT</span> RSI &lt; 30 ET proche du plus bas 52 sem. — opportunité maximale<br/>
+          <span class="tag badge-achat">ACHAT</span> RSI 30–40 ou nettement proche du plus bas — signal favorable<br/>
+          <span class="tag badge-neutre">NEUTRE</span> Aucun déclencheur fort — action à surveiller<br/>
+          <span class="tag badge-prudence">PRUDENCE</span> RSI élevé ou loin du plancher — attendre une meilleure entrée
+        </p>
+
+        <h2>Données</h2>
+        <p>
+          Les prix et historiques de cours sont récupérés depuis <strong>Yahoo Finance</strong>
+          (API publique). La page s'actualise automatiquement toutes les 5 minutes pendant les
+          heures d'ouverture du marché (09h00–17h30, Paris).
+        </p>
+        <p>
+          Si l'API est inaccessible (restrictions CORS), les alertes s'affichent en
+          <strong>mode démonstration</strong> avec des données simulées à titre illustratif.
+        </p>
+
+        <h2>Avertissement légal</h2>
+        <p>
+          Ces alertes sont des outils d'analyse technique automatisés et ne constituent
+          <strong>pas un conseil en investissement</strong>. Les performances passées ne
+          préjugent pas des performances futures. Tout investissement en actions comporte
+          un risque de perte en capital, pouvant être partielle ou totale.
+        </p>
+      </div>
     </main>
   </body>
 </html>
