@@ -1,24 +1,835 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1></h1>
-    </main>
-  </body>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRYTPH SPORT — Performance Unleashed</title>
+  <meta name="description" content="Nutrition sport de haute performance. Formules cliniques, résultats prouvés. +50 000 athlètes satisfaits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-track">
+      <span>🔥 SOLDES — Jusqu'à -40% sur toute la gamme</span>
+      <span>⚡ Livraison GRATUITE dès 50€</span>
+      <span>🏆 +50 000 athlètes satisfaits</span>
+      <span>💪 Code <strong>POWER15</strong> → -15% sur votre 1ère commande</span>
+      <span>🔥 SOLDES — Jusqu'à -40% sur toute la gamme</span>
+      <span>⚡ Livraison GRATUITE dès 50€</span>
+      <span>🏆 +50 000 athlètes satisfaits</span>
+      <span>💪 Code <strong>POWER15</strong> → -15% sur votre 1ère commande</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-k">K</span><span class="logo-rest">RYTPH</span><span class="logo-sport">SPORT</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#products" class="nav-link">Produits</a></li>
+        <li><a href="#benefits" class="nav-link">Avantages</a></li>
+        <li><a href="#testimonials" class="nav-link">Avis clients</a></li>
+        <li><a href="#flash-sale" class="nav-link nav-link-hot">Offre Flash 🔥</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Panier">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <a href="#products" class="btn-nav-cta">Commander</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#products" class="mob-link">Produits</a></li>
+      <li><a href="#benefits" class="mob-link">Avantages</a></li>
+      <li><a href="#testimonials" class="mob-link">Avis clients</a></li>
+      <li><a href="#flash-sale" class="mob-link">Offre Flash 🔥</a></li>
+    </ul>
+    <a href="#products" class="btn-primary mob-cta">Commander maintenant</a>
+  </div>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" id="hero">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-container">
+
+      <div class="hero-content">
+        <div class="hero-eyebrow animate-up delay-0">
+          <span class="eyebrow-dot"></span>
+          Flash Sale · Offre limitée
+        </div>
+        <h1 class="hero-h1 animate-up delay-1">
+          Dépasse<br>tes <span class="text-gradient">Limites.</span>
+        </h1>
+        <p class="hero-sub animate-up delay-2">
+          Nutrition sport de haute performance pour les athlètes qui refusent la médiocrité.
+          Formules cliniques · Résultats prouvés · Certifié anti-dopage.
+        </p>
+
+        <div class="hero-countdown animate-up delay-3">
+          <span class="countdown-label">⚡ Offre Flash expire dans</span>
+          <div class="countdown-blocks">
+            <div class="cb"><span id="cdH">08</span><small>h</small></div>
+            <div class="cb-sep">:</div>
+            <div class="cb"><span id="cdM">47</span><small>m</small></div>
+            <div class="cb-sep">:</div>
+            <div class="cb"><span id="cdS">23</span><small>s</small></div>
+          </div>
+        </div>
+
+        <div class="hero-ctas animate-up delay-4">
+          <a href="#products" class="btn-hero-primary">
+            Voir les produits
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#testimonials" class="btn-hero-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.9/5 · 8 900+ avis
+          </a>
+        </div>
+
+        <div class="hero-trust animate-up delay-5">
+          <div class="ht-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Livraison gratuite dès 50€</div>
+          <div class="ht-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Remboursé 30 jours</div>
+          <div class="ht-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Certifié WADA</div>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-left delay-2">
+        <div class="hv-glow"></div>
+        <div class="hv-card">
+          <div class="hv-product">
+            <div class="supplement-can green-can">
+              <div class="can-lid"></div>
+              <div class="can-body">
+                <div class="can-label">
+                  <div class="can-brand">KRYTPH</div>
+                  <div class="can-name">WHEY<br>PROTEIN<br>PRO</div>
+                  <div class="can-weight">2000g</div>
+                </div>
+              </div>
+              <div class="can-shine"></div>
+            </div>
+          </div>
+          <div class="hv-badge hv-badge-top">
+            <span class="hb-star">★</span>
+            <div>
+              <strong>4.9/5</strong>
+              <small>2 847 avis</small>
+            </div>
+          </div>
+          <div class="hv-badge hv-badge-bot">
+            <span>🔥</span>
+            <div>
+              <strong>Bestseller</strong>
+              <small>#1 vente</small>
+            </div>
+          </div>
+          <div class="hv-price-pill">
+            <span class="hpp-old">54,90€</span>
+            <span class="hpp-new">39,90€</span>
+          </div>
+        </div>
+        <div class="hv-avatars animate-up delay-5">
+          <div class="av-stack">
+            <div class="av av1">JM</div>
+            <div class="av av2">SA</div>
+            <div class="av av3">RL</div>
+            <div class="av av4">+</div>
+          </div>
+          <span>50k+ athlètes nous font confiance</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TRUST BAR ═══════════════ -->
+  <div class="trust-bar">
+    <div class="tb-container">
+      <div class="tb-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4a2 2 0 012 2v6a2 2 0 01-2 2h-4"/><circle cx="8.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/></svg>
+        <div><strong>Expédié en 24h</strong><span>Livraison express</span></div>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div><strong>Paiement Sécurisé</strong><span>SSL 256-bit</span></div>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+        <div><strong>Retour Gratuit</strong><span>30 jours garantis</span></div>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <div><strong>Qualité Certifiée</strong><span>Anti-dopage WADA</span></div>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.16a16 16 0 006.93 6.93l1.52-1.52a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <div><strong>Support 7j/7</strong><span>Réponse en 2h</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PRODUCTS ═══════════════ -->
+  <section class="products-section" id="products">
+    <div class="section-wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Nos Produits</div>
+        <h2 class="section-title">La gamme <span class="text-gradient">Elite</span></h2>
+        <p class="section-sub">Formulés avec des athlètes professionnels pour des résultats mesurables dès les premières semaines</p>
+      </div>
+
+      <div class="filter-tabs reveal">
+        <button class="ftab active" data-filter="all">Tous</button>
+        <button class="ftab" data-filter="protein">Protéines</button>
+        <button class="ftab" data-filter="energy">Énergie</button>
+        <button class="ftab" data-filter="recovery">Recovery</button>
+        <button class="ftab" data-filter="weight">Poids</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+        <!-- Whey Protein -->
+        <div class="pcard reveal" data-cat="protein">
+          <div class="pcard-badge bestseller">Bestseller</div>
+          <div class="pcard-img-wrap">
+            <div class="pcard-img">
+              <div class="supp-can c-green">
+                <div class="sc-lid"></div>
+                <div class="sc-body"><div class="sc-lbl">WHEY<br>PRO</div></div>
+                <div class="sc-shine"></div>
+              </div>
+            </div>
+            <button class="wish-btn" aria-label="Favoris">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="quick-view-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(1)">Voir le produit</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-rating">
+              <span class="stars">★★★★★</span><span class="rcount">(2 847)</span>
+            </div>
+            <h3 class="pcard-name">Whey Protein Pro</h3>
+            <p class="pcard-desc">27g de protéines par portion · Faible en sucre · 5 saveurs</p>
+            <div class="pcard-macros">
+              <span class="mac"><strong>27g</strong><small>Protéines</small></span>
+              <span class="mac"><strong>3g</strong><small>Glucides</small></span>
+              <span class="mac"><strong>2g</strong><small>Lipides</small></span>
+            </div>
+            <div class="pcard-footer">
+              <div class="pcard-price">
+                <span class="price-was">54,90€</span>
+                <span class="price-now">39,90€</span>
+                <span class="price-pct">-27%</span>
+              </div>
+              <button class="btn-add" data-id="1" data-name="Whey Protein Pro" data-price="39.90">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Ajouter
+              </button>
+            </div>
+            <div class="stock-row">
+              <div class="stock-bar"><div class="stock-fill" style="width:73%"></div></div>
+              <span class="stock-txt">⚠ Plus que 14 en stock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-Workout -->
+        <div class="pcard reveal" data-cat="energy">
+          <div class="pcard-badge hot">🔥 Hot</div>
+          <div class="pcard-img-wrap">
+            <div class="pcard-img">
+              <div class="supp-can c-orange">
+                <div class="sc-lid"></div>
+                <div class="sc-body"><div class="sc-lbl">PRE<br>WORK</div></div>
+                <div class="sc-shine"></div>
+              </div>
+            </div>
+            <button class="wish-btn" aria-label="Favoris">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="quick-view-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(2)">Voir le produit</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-rating">
+              <span class="stars">★★★★★</span><span class="rcount">(1 423)</span>
+            </div>
+            <h3 class="pcard-name">Pre-Workout Elite</h3>
+            <p class="pcard-desc">Énergie explosive · Focus mental · Pompe maximale</p>
+            <div class="pcard-macros">
+              <span class="mac"><strong>300mg</strong><small>Caféine</small></span>
+              <span class="mac"><strong>8g</strong><small>Citrulline</small></span>
+              <span class="mac"><strong>6g</strong><small>Bêta-ala</small></span>
+            </div>
+            <div class="pcard-footer">
+              <div class="pcard-price">
+                <span class="price-was">44,90€</span>
+                <span class="price-now">34,90€</span>
+                <span class="price-pct">-22%</span>
+              </div>
+              <button class="btn-add" data-id="2" data-name="Pre-Workout Elite" data-price="34.90">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Ajouter
+              </button>
+            </div>
+            <div class="stock-row">
+              <div class="stock-bar"><div class="stock-fill orange" style="width:38%"></div></div>
+              <span class="stock-txt urgent">🔴 Plus que 8 en stock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BCAA -->
+        <div class="pcard reveal" data-cat="recovery">
+          <div class="pcard-img-wrap">
+            <div class="pcard-img">
+              <div class="supp-can c-purple">
+                <div class="sc-lid"></div>
+                <div class="sc-body"><div class="sc-lbl">BCAA<br>ULTRA</div></div>
+                <div class="sc-shine"></div>
+              </div>
+            </div>
+            <button class="wish-btn" aria-label="Favoris">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="quick-view-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(3)">Voir le produit</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-rating">
+              <span class="stars">★★★★☆</span><span class="rcount">(987)</span>
+            </div>
+            <h3 class="pcard-name">BCAA Ultra Recovery</h3>
+            <p class="pcard-desc">Récupération rapide · Anti-catabolique · 8g par dose</p>
+            <div class="pcard-macros">
+              <span class="mac"><strong>4g</strong><small>Leucine</small></span>
+              <span class="mac"><strong>2g</strong><small>Isoleucine</small></span>
+              <span class="mac"><strong>2g</strong><small>Valine</small></span>
+            </div>
+            <div class="pcard-footer">
+              <div class="pcard-price">
+                <span class="price-was">34,90€</span>
+                <span class="price-now">26,90€</span>
+                <span class="price-pct">-23%</span>
+              </div>
+              <button class="btn-add" data-id="3" data-name="BCAA Ultra Recovery" data-price="26.90">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Ajouter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fat Burner -->
+        <div class="pcard reveal" data-cat="weight">
+          <div class="pcard-badge new-badge">Nouveau</div>
+          <div class="pcard-img-wrap">
+            <div class="pcard-img">
+              <div class="supp-can c-red">
+                <div class="sc-lid"></div>
+                <div class="sc-body"><div class="sc-lbl">FAT<br>BURN</div></div>
+                <div class="sc-shine"></div>
+              </div>
+            </div>
+            <button class="wish-btn" aria-label="Favoris">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="quick-view-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(4)">Voir le produit</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-rating">
+              <span class="stars">★★★★★</span><span class="rcount">(654)</span>
+            </div>
+            <h3 class="pcard-name">Fat Burner Thermogenic</h3>
+            <p class="pcard-desc">Brûle-graisses cliniquement testé · Coupe-faim naturel</p>
+            <div class="pcard-macros">
+              <span class="mac"><strong>200mg</strong><small>L-Carnitine</small></span>
+              <span class="mac"><strong>150mg</strong><small>Thé vert</small></span>
+              <span class="mac"><strong>100mg</strong><small>CLA</small></span>
+            </div>
+            <div class="pcard-footer">
+              <div class="pcard-price">
+                <span class="price-was">49,90€</span>
+                <span class="price-now">37,90€</span>
+                <span class="price-pct">-24%</span>
+              </div>
+              <button class="btn-add" data-id="4" data-name="Fat Burner Thermogenic" data-price="37.90">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Ajouter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mass Gainer -->
+        <div class="pcard reveal" data-cat="protein">
+          <div class="pcard-img-wrap">
+            <div class="pcard-img">
+              <div class="supp-can c-blue">
+                <div class="sc-lid"></div>
+                <div class="sc-body"><div class="sc-lbl">MASS<br>GAIN</div></div>
+                <div class="sc-shine"></div>
+              </div>
+            </div>
+            <button class="wish-btn" aria-label="Favoris">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="quick-view-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(5)">Voir le produit</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-rating">
+              <span class="stars">★★★★★</span><span class="rcount">(1 231)</span>
+            </div>
+            <h3 class="pcard-name">Mass Gainer 4000</h3>
+            <p class="pcard-desc">Prise de masse rapide · 1200 kcal par portion · + Créatine</p>
+            <div class="pcard-macros">
+              <span class="mac"><strong>50g</strong><small>Protéines</small></span>
+              <span class="mac"><strong>150g</strong><small>Glucides</small></span>
+              <span class="mac"><strong>5g</strong><small>Créatine</small></span>
+            </div>
+            <div class="pcard-footer">
+              <div class="pcard-price">
+                <span class="price-was">64,90€</span>
+                <span class="price-now">49,90€</span>
+                <span class="price-pct">-23%</span>
+              </div>
+              <button class="btn-add" data-id="5" data-name="Mass Gainer 4000" data-price="49.90">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Ajouter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creatine -->
+        <div class="pcard reveal" data-cat="energy">
+          <div class="pcard-img-wrap">
+            <div class="pcard-img">
+              <div class="supp-can c-teal">
+                <div class="sc-lid"></div>
+                <div class="sc-body"><div class="sc-lbl">CREAT<br>MONO</div></div>
+                <div class="sc-shine"></div>
+              </div>
+            </div>
+            <button class="wish-btn" aria-label="Favoris">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+            <div class="quick-view-overlay">
+              <button class="quick-view-btn" onclick="openQuickView(6)">Voir le produit</button>
+            </div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-rating">
+              <span class="stars">★★★★★</span><span class="rcount">(3 102)</span>
+            </div>
+            <h3 class="pcard-name">Créatine Monohydrate</h3>
+            <p class="pcard-desc">Force +18% prouvée · Micronisée · 200 doses</p>
+            <div class="pcard-macros">
+              <span class="mac"><strong>5g</strong><small>Créatine</small></span>
+              <span class="mac"><strong>99.9%</strong><small>Pureté</small></span>
+              <span class="mac"><strong>200</strong><small>Doses</small></span>
+            </div>
+            <div class="pcard-footer">
+              <div class="pcard-price">
+                <span class="price-was">29,90€</span>
+                <span class="price-now">19,90€</span>
+                <span class="price-pct">-33%</span>
+              </div>
+              <button class="btn-add" data-id="6" data-name="Créatine Monohydrate" data-price="19.90">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                Ajouter
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STATS ═══════════════ -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-to="50000">0</span><span class="stat-suf">+</span></div>
+        <p>Athlètes satisfaits</p>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-to="98">0</span><span class="stat-suf">%</span></div>
+        <p>Taux de satisfaction</p>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-to="15">0</span><span class="stat-suf">+</span></div>
+        <p>Années d'expertise</p>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-num"><span class="counter" data-to="25">0</span><span class="stat-suf">+</span></div>
+        <p>Produits certifiés</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ BENEFITS ═══════════════ -->
+  <section class="benefits-section" id="benefits">
+    <div class="section-wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Pourquoi KRYTPH</div>
+        <h2 class="section-title">La différence <span class="text-gradient">Elite</span></h2>
+        <p class="section-sub">Chaque produit est développé pour maximiser vos performances et accélérer vos résultats</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="bcard reveal">
+          <div class="bcard-icon ic-green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3>Formules Cliniques</h3>
+          <p>Chaque ingrédient est dosé selon les dernières études peer-reviewed pour une efficacité maximale et mesurable.</p>
+          <div class="bcard-stat">+40% d'efficacité prouvée</div>
+        </div>
+        <div class="bcard reveal">
+          <div class="bcard-icon ic-orange">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Résultats Rapides</h3>
+          <p>Nos clients constatent des résultats visibles dès les 2 premières semaines. Satisfaction garantie ou remboursé.</p>
+          <div class="bcard-stat">Résultats en 2 semaines</div>
+        </div>
+        <div class="bcard reveal">
+          <div class="bcard-icon ic-purple">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>100% Certifié Safe</h3>
+          <p>Certifiés anti-dopage WADA, testés par des laboratoires indépendants accrédités. Aucun produit masqué.</p>
+          <div class="bcard-stat">Certifié WADA & ISO 9001</div>
+        </div>
+        <div class="bcard reveal">
+          <div class="bcard-icon ic-teal">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 5.34L3.93 6.75M19.07 19.07l-1.41-1.41M5.34 18.66l-1.41 1.41M21 12h-3M6 12H3M12 21v-3M12 6V3"/></svg>
+          </div>
+          <h3>Ingrédients Premium</h3>
+          <p>Matières premières sourcées auprès des meilleurs fournisseurs mondiaux pour une bioavailabilité optimale.</p>
+          <div class="bcard-stat">Top 1% qualité mondiale</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+  <section class="how-section">
+    <div class="section-wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Comment ça marche</div>
+        <h2 class="section-title">3 étapes vers vos <span class="text-gradient">objectifs</span></h2>
+      </div>
+      <div class="steps-row">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Choisissez votre objectif</h3>
+            <p>Prise de masse, perte de poids, endurance ou performance — nos experts vous guident vers les bonnes formules.</p>
+          </div>
+        </div>
+        <div class="step-arrow reveal">→</div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Composez votre stack</h3>
+            <p>Sélectionnez vos produits et profitez des remises packs. Livraison offerte dès 50€ d'achat.</p>
+          </div>
+        </div>
+        <div class="step-arrow reveal">→</div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Transformez votre corps</h3>
+            <p>Suivez votre protocole et trackez vos progrès. Notre équipe nutritionniste reste disponible 7j/7.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+  <section class="testi-section" id="testimonials">
+    <div class="section-wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">Témoignages</div>
+        <h2 class="section-title">Ils ont <span class="text-gradient">transformé</span> leur corps</h2>
+        <p class="section-sub">Des milliers d'athlètes partagent leurs résultats avec KRYTPH SPORT</p>
+      </div>
+
+      <div class="testi-grid">
+        <div class="tcard reveal">
+          <div class="tcard-top">
+            <div class="tav ta1">JM</div>
+            <div class="tcard-meta">
+              <strong>Jean-Marc D.</strong>
+              <div class="tstars">★★★★★</div>
+            </div>
+            <div class="verified">✓ Vérifié</div>
+          </div>
+          <p>"J'ai pris 8kg de muscle en 3 mois avec la Whey Pro et le Pre-Workout. Les formules sont vraiment top, sans les effets secondaires que j'avais avec mes anciens compléments. Je ne changerai jamais."</p>
+          <div class="tcard-product">Whey Protein Pro + Pre-Workout Elite</div>
+          <div class="tcard-result">+8kg de masse musculaire en 3 mois</div>
+        </div>
+
+        <div class="tcard featured reveal">
+          <div class="featured-label">⭐ Top Avis</div>
+          <div class="tcard-top">
+            <div class="tav ta2">SA</div>
+            <div class="tcard-meta">
+              <strong>Sophie A.</strong>
+              <div class="tstars">★★★★★</div>
+            </div>
+            <div class="verified">✓ Vérifié</div>
+          </div>
+          <p>"En tant que préparatrice physique pro, je recommande KRYTPH à tous mes clients. La qualité est incomparable. Les BCAA Ultra changent vraiment la récupération — mes athlètes sont bluffés."</p>
+          <div class="tcard-product">BCAA Ultra Recovery</div>
+          <div class="tcard-result">Préparatrice physique professionnelle</div>
+        </div>
+
+        <div class="tcard reveal">
+          <div class="tcard-top">
+            <div class="tav ta3">RL</div>
+            <div class="tcard-meta">
+              <strong>Romain L.</strong>
+              <div class="tstars">★★★★★</div>
+            </div>
+            <div class="verified">✓ Vérifié</div>
+          </div>
+          <p>"La créatine KRYTPH est simplement la meilleure. Micro-filtrée, sans goût parasite, dissolution parfaite. Tous mes records à la salle ont été battus en 6 semaines. Incroyable."</p>
+          <div class="tcard-product">Créatine Monohydrate</div>
+          <div class="tcard-result">+15% de force en 6 semaines</div>
+        </div>
+      </div>
+
+      <div class="testi-overall reveal">
+        <div class="to-score">
+          <span class="big-num">4.9</span>
+          <div class="big-stars">★★★★★</div>
+          <p>Note globale</p>
+        </div>
+        <div class="to-div"></div>
+        <div class="to-bars">
+          <div class="rbar"><span>5★</span><div class="rb"><div class="rbf" style="width:87%"></div></div><span>87%</span></div>
+          <div class="rbar"><span>4★</span><div class="rb"><div class="rbf" style="width:9%"></div></div><span>9%</span></div>
+          <div class="rbar"><span>3★</span><div class="rb"><div class="rbf" style="width:3%"></div></div><span>3%</span></div>
+          <div class="rbar"><span>2★</span><div class="rb"><div class="rbf" style="width:1%"></div></div><span>1%</span></div>
+        </div>
+        <div class="to-div"></div>
+        <div class="to-certs">
+          <p>Certifié par</p>
+          <div class="cert-row">
+            <div class="cert">WADA</div>
+            <div class="cert">ISO 9001</div>
+            <div class="cert">GMP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FLASH SALE ═══════════════ -->
+  <section class="flash-section" id="flash-sale">
+    <div class="flash-bg-anim"></div>
+    <div class="flash-container">
+      <div class="flash-left reveal">
+        <div class="flash-tag">⚡ OFFRE FLASH</div>
+        <h2>Pack <span class="text-gradient-orange">Performance</span><br>Complet</h2>
+        <p class="flash-sub">Whey Pro + Pre-Workout + BCAA + Créatine</p>
+        <ul class="flash-perks">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Économisez 62€ sur le pack</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Programme nutrition offert (valeur 29€)</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Shaker KRYTPH SPORT offert</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Livraison express gratuite</li>
+        </ul>
+        <div class="flash-pricing">
+          <span class="fp-was">219,60€</span>
+          <span class="fp-now">119,90€</span>
+          <span class="fp-save">Économisez 99,70€</span>
+        </div>
+        <button class="btn-flash" onclick="addPackToCart()">
+          Commander le pack maintenant
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="flash-limit">⏰ Seulement <strong>47 packs</strong> disponibles à ce prix</p>
+      </div>
+      <div class="flash-right reveal">
+        <p class="fclock-label">Cette offre expire dans</p>
+        <div class="flash-clock">
+          <div class="fc-unit"><span id="fH">08</span><small>Heures</small></div>
+          <div class="fc-sep">:</div>
+          <div class="fc-unit"><span id="fM">47</span><small>Minutes</small></div>
+          <div class="fc-sep">:</div>
+          <div class="fc-unit"><span id="fS">23</span><small>Secondes</small></div>
+        </div>
+        <div class="flash-stock-wrap">
+          <div class="fsw-label">Packs restants : <strong>47 / 100</strong></div>
+          <div class="fsw-bar"><div class="fsw-fill" style="width:47%"></div></div>
+        </div>
+        <div class="flash-cans-visual">
+          <div class="supp-can c-green sc-sm"><div class="sc-lid"></div><div class="sc-body"><div class="sc-lbl">WHEY</div></div></div>
+          <div class="supp-can c-orange sc-sm"><div class="sc-lid"></div><div class="sc-body"><div class="sc-lbl">PRE</div></div></div>
+          <div class="supp-can c-purple sc-sm"><div class="sc-lid"></div><div class="sc-body"><div class="sc-lbl">BCAA</div></div></div>
+          <div class="supp-can c-teal sc-sm"><div class="sc-lid"></div><div class="sc-body"><div class="sc-lbl">CREAT</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NEWSLETTER ═══════════════ -->
+  <section class="newsletter-section">
+    <div class="section-wrap">
+      <div class="nl-box reveal">
+        <div class="nl-content">
+          <h2>Rejoins l'élite <span class="text-gradient">KRYTPH</span></h2>
+          <p>Offres exclusives, programmes d'entraînement gratuits et conseils nutrition réservés aux membres</p>
+          <form class="nl-form" id="nlForm">
+            <input type="email" placeholder="Ton adresse email..." required class="nl-input" aria-label="Email">
+            <button type="submit" class="btn-nl">
+              Je m'inscris
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+          <p class="nl-note">🔒 Pas de spam · Désabonnement en 1 clic · Code promo <strong>-15%</strong> à l'inscription</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="ft-brand">
+        <div class="ft-logo">KRYTPH<span>SPORT</span></div>
+        <p>La nutrition sport de référence pour les athlètes sérieux. Formules cliniques, résultats mesurables.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram" class="soc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="soc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 000 12.68 6.34 6.34 0 006.33-6.34V8.88a8.28 8.28 0 004.84 1.54V7a4.85 4.85 0 01-1.07-.31z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="soc">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="ft-links">
+        <div class="ftl-col">
+          <h4>Produits</h4>
+          <ul>
+            <li><a href="#">Protéines</a></li>
+            <li><a href="#">Pre-Workout</a></li>
+            <li><a href="#">BCAA & Acides aminés</a></li>
+            <li><a href="#">Créatine</a></li>
+            <li><a href="#">Packs & Bundles</a></li>
+          </ul>
+        </div>
+        <div class="ftl-col">
+          <h4>Service Client</h4>
+          <ul>
+            <li><a href="#">Mon compte</a></li>
+            <li><a href="#">Suivi de commande</a></li>
+            <li><a href="#">Retours & Échanges</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contactez-nous</a></li>
+          </ul>
+        </div>
+        <div class="ftl-col">
+          <h4>Informations</h4>
+          <ul>
+            <li><a href="#">Notre histoire</a></li>
+            <li><a href="#">Blog Nutrition</a></li>
+            <li><a href="#">Programmes offerts</a></li>
+            <li><a href="#">Mentions légales</a></li>
+            <li><a href="#">CGV</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 KRYTPH SPORT. Tous droits réservés.</p>
+      <div class="pay-methods">
+        <span class="pm">VISA</span>
+        <span class="pm">Mastercard</span>
+        <span class="pm">PayPal</span>
+        <span class="pm">Apple Pay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ CART SIDEBAR ═══════════════ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Panier">
+    <div class="cs-head">
+      <h3>Mon Panier</h3>
+      <button class="cs-close" id="csClose" aria-label="Fermer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cs-body" id="csBody">
+      <div class="cs-empty" id="csEmpty">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+        <p>Ton panier est vide</p>
+        <a href="#products" class="btn-cs-browse">Voir les produits</a>
+      </div>
+      <div class="cs-items" id="csItems"></div>
+    </div>
+    <div class="cs-foot" id="csFoot" style="display:none">
+      <div class="cs-free-ship" id="csFreeShip"></div>
+      <div class="cs-total">
+        <span>Total</span>
+        <strong id="csTotal">0,00€</strong>
+      </div>
+      <button class="btn-checkout">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Paiement sécurisé — Commander
+      </button>
+      <p class="cs-guarantee">✓ Satisfait ou remboursé 30 jours</p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00ff87" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMsg">Produit ajouté !</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
-<img src="" alt="">
